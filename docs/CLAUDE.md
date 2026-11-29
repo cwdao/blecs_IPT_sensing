@@ -69,6 +69,8 @@ Claude/DeepSeek 不负责：
   - `docs/CS呼吸算法验证整体进度.md`
 - 论文与资料：
   - `docs/papers/`
+- 参考文献库：
+  - `docs/reference/` — 每篇相关文献以 BibTeX + 摘要 + 与项目相关性 存入，添加规则与格式见 `docs/reference/README.md`
 - 算法计划：
   - `docs/plans/{topic}_plan.md`
 - Plan 模板：
