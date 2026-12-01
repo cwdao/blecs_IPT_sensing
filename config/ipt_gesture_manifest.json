@@ -1,0 +1,36 @@
+{
+  "data_dir": "sampleData/blecs_7gestures",
+  "gap_thr_s": 10.0,
+  "pad_s": 0.5,
+  "files": [
+    {
+      "file": "IPT_frames_all_20261201_230434.jsonl",
+      "groups": [
+        {"gesture": "推", "expected_reps": 4},
+        {"gesture": "拉", "expected_reps": 6},
+        {"gesture": "左划到右", "expected_reps": 5}
+      ]
+    },
+    {
+      "file": "IPT_frames_all_20261201_230734.jsonl",
+      "groups": [
+        {"gesture": "右划到左", "expected_reps": 5},
+        {"gesture": "拍手", "expected_reps": 5}
+      ]
+    },
+    {
+      "file": "IPT_frames_all_20261201_230957.jsonl",
+      "groups": [
+        {"gesture": "逆时针画圈", "expected_reps": 5},
+        {"gesture": "顺时针画圈", "expected_reps": 5}
+      ]
+    },
+    {
+      "file": "IPT_frames_all_20261201_231250.jsonl",
+      "groups": [
+        {"gesture": "由下到上画Z", "expected_reps": 5},
+        {"gesture": "由上到下画Z", "expected_reps": 5}
+      ]
+    }
+  ]
+}

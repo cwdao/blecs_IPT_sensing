@@ -4,7 +4,7 @@
 > **目标报告**：`docs/reports/ipt_gesture_visualization_report.md`（模板：`docs/templates/algorithm_validation_report.md`）
 > **建议 plan 路径**：`docs/plans/ipt_gesture_visualization_plan.md`
 > **日期**：2026-12-01
-> **验证状态**：待实现
+> **验证状态**：已完成
 
 ---
 
@@ -254,10 +254,10 @@ python notebooks/scripts/ipt_gesture_visualization.py
 
 | 字段 | 内容 |
 |------|------|
-| **验证状态** | 待实现 |
-| **实际脚本** | — |
-| **报告链接** | — |
-| **一句话结论** | — |
+| **验证状态** | 已完成 |
+| **实际脚本** | `notebooks/scripts/ipt_gesture_visualization.py` |
+| **报告链接** | `docs/reports/ipt_gesture_visualization_report.md` |
+| **一句话结论** | 四份记录按 manifest 切出全部 45 次重复且无 NaN；位移谱峰只在少数慢手势上组内稳定，不能单靠谱峰频率区分 9 个手势。 |
 
 ### 保留问题
 
@@ -267,7 +267,22 @@ python notebooks/scripts/ipt_gesture_visualization.py
 | Q2 | 230734 右划到左/拍手之间无 `external_spike` | ✅ 用户已确认：采集时忘记点 spike，按描述切为两个动作；`gap_thr` 默认 10 s 可用 |
 | Q3 | 231250「由下到上画Z，1」中的「1」含义 | ✅ 用户已确认：笔误，两动作各 5 次 |
 | Q4 | 动作集与 `ipt_fast_action_plan.md` §1 的「6 手势」不同，实际 9 个（含左/右划、顺/逆时针画圈、上/下 Z 方向变体） | 后续分类 plan 的动作集需据此更新 |
-| Q5 | 手势方向（左→右 / 右→左、顺/逆时针、上/下 Z）在 Doppler 上是否可辨，取决于正负频率含义是否已标定 | 参见 `ipt_range_time_movement_qa.md` §3：相位正负尚未用已知靠近/远离标定 |
+| Q5 | 手势方向（左→右 / 右→左、顺/逆时针、上/下 Z）在 Doppler 上是否可辨，取决于正负频率含义是否已标定 | 参见 `ipt_range_time_movement_qa.md` §3：相位正负尚未用已知靠近/远离标定。本次只看单边位移谱：左右划、顺逆时针的谱峰中位几乎重合；上下 Z 的中位谱峰不同，但「由上到下」组内极差 0.91 Hz |
+
+### 执行结果
+
+状态：已完成
+
+实际产出路径：
+- 脚本：`notebooks/scripts/ipt_gesture_visualization.py`
+- 标签：`config/ipt_gesture_manifest.json`
+- 数值结果：`outputs/reports/ipt_gesture_visualization_summary.json`
+- 图表：`outputs/figures/ipt_gesture_*.png`（9 张逐手势 + 1 张跨手势谱 + 3 张 3×3 总图：时频谱 / 时间–距离 / 距离–多普勒）
+- 报告：`docs/reports/ipt_gesture_visualization_report.md`
+
+结论摘要：最低成功标准达到（组数、重复数与 manifest 一致，QC 无 NaN）。理想标准未达到：约 1.4–4 s 的动作窗使谱分辨率约 0.2–0.4 Hz，推/拉的谱峰在 1–3 Hz 间跳动；方向相反的划与画圈在谱峰频率上分不开。
+
+遗留问题：Q4、Q5 仍留给后续分类 plan。分类特征不宜只用 `spec_peak_hz`。有符号时频谱已写入报告 §4.5，正负号仍未标定。
 
 ---
 
