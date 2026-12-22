@@ -227,6 +227,10 @@ def process_repetition(t_u, h_u, start_s: float, end_s: float, pad_s: float, fs:
     win_hi = min(t_hi, end_s + pad_s)
     t_rel, h_seg = ipt.slice_time(t_u, h_u, win_lo, win_hi)
     result = ipt.process_segment(t_rel, h_seg, fs)
+    # First-difference MTI on complex slow time. Prepend keeps the same length
+    # as cir_mti so the existing time axis still applies.
+    cir_diff, _ = ipt.range_profiles(np.diff(h_seg, axis=1, prepend=h_seg[:, :1]))
+    result["cir_diff"] = cir_diff
     metrics = qc_metrics(result)
     metrics.update(
         {
@@ -469,6 +473,74 @@ def save_gallery_3x3(rows: list[dict], kind: str, fs: float) -> Path:
     return out
 
 
+def save_gallery_range_time_mti_compare(rows: list[dict], fs: float) -> Path:
+    """9 rows × 2 columns: mean-subtraction MTI vs first-difference MTI."""
+    del fs  # time axis comes from each repetition's t_rel
+    if len(rows) != 9:
+        raise RuntimeError(f"gallery expects 9 gestures, got {len(rows)}")
+    rmin, rmax = _gallery_range_window(rows)
+    t_max = max(float(_representative(row)["result"]["t_rel"][-1]) for row in rows)
+    fig, axes = plt.subplots(9, 2, figsize=(10.6, 22.4), sharex=False, sharey=True)
+    last_im = None
+    col_titles = ("减均值 MTI", "一阶差分 MTI")
+    for row_i, row in enumerate(rows):
+        result = _representative(row)["result"]
+        if "cir_diff" not in result:
+            raise RuntimeError(f"{row['gesture']}: cir_diff missing from representative repetition")
+        if not np.all(np.isfinite(result["cir_mti"])) or not np.all(np.isfinite(result["cir_diff"])):
+            raise RuntimeError(f"{row['gesture']}: non-finite values in MTI range-time")
+        if result["cir_diff"].shape != result["cir_mti"].shape:
+            raise RuntimeError(
+                f"{row['gesture']}: cir_diff shape {result['cir_diff'].shape} "
+                f"!= cir_mti shape {result['cir_mti'].shape}"
+            )
+        rep_i = int(row["representative_rep_index"])
+        n_reps = int(row["n_reps"])
+        panels = (result["cir_mti"], result["cir_diff"])
+        for col_i, cir in enumerate(panels):
+            ax = axes[row_i, col_i]
+            rr, mag = ipt.crop_range(result["rng"], np.abs(cir), rmin, rmax)
+            db = ipt.db20(mag, floor_db=-28)
+            extent = [
+                float(result["t_rel"][0]),
+                float(result["t_rel"][-1]),
+                float(rr[0]),
+                float(rr[-1]),
+            ]
+            last_im = ax.imshow(
+                db,
+                origin="lower",
+                aspect="auto",
+                extent=extent,
+                cmap="magma",
+                vmin=-28,
+                vmax=0,
+                interpolation="bilinear",
+            )
+            ax.axhline(result["range_static_m"], color="cyan", lw=0.6, ls="--", alpha=0.85)
+            ax.set_xlim(0.0, t_max)
+            ax.set_title(
+                f"{row['gesture']}  ·  重复 {rep_i + 1}/{n_reps}  ·  {col_titles[col_i]}",
+                fontsize=10,
+            )
+            if col_i == 0:
+                ax.set_ylabel("双程距离 (m)")
+            if row_i == 8:
+                ax.set_xlabel("慢时间 (s)")
+    fig.suptitle(
+        "时间–距离：减均值 MTI（左）vs 一阶差分 MTI（右）；各格相对自身峰值；青线为静态主瓣",
+        fontsize=11,
+        y=0.995,
+    )
+    fig.tight_layout(rect=(0.0, 0.0, 0.92, 0.985))
+    cax = fig.add_axes([0.93, 0.12, 0.015, 0.76])
+    fig.colorbar(last_im, cax=cax, label="相对该格峰值 (dB)")
+    out = FIG_DIR / "ipt_gesture_gallery_range_time_mti_compare.png"
+    fig.savefig(out)
+    plt.close(fig)
+    return out
+
+
 def save_cross_spectrum(gesture_rows: list[dict]) -> Path:
     """One normalized spectrum per gesture: median of per-rep peak-normalized shapes."""
     grid = np.linspace(0.0, SPEC_FMAX_HZ, 321)
@@ -617,6 +689,7 @@ def visualize_gestures(manifest_path: Path = MANIFEST_PATH) -> dict:
         save_gallery_3x3(cross_rows, kind, fs)
         for kind in ("spectrogram", "range_time", "range_doppler")
     ]
+    gallery_paths.append(save_gallery_range_time_mti_compare(cross_rows, fs))
 
     summary_files = []
     figures = [str(cross_path.relative_to(ROOT)).replace("\\", "/")]

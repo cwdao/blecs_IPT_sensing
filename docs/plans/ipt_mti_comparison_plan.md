@@ -4,7 +4,7 @@
 > **目标报告**：`docs/reports/ipt_mti_comparison_report.md`（模板：`docs/templates/algorithm_validation_report.md`）  
 > **建议 plan 路径**：`docs/plans/ipt_mti_comparison_plan.md`  
 > **日期**：2026-12-22  
-> **验证状态**：待实现
+> **验证状态**：已完成
 
 ---
 
@@ -190,18 +190,28 @@ python notebooks/scripts/ipt_gesture_visualization.py
 
 | 字段 | 内容 |
 |------|------|
-| **验证状态** | 待实现 |
-| **实际脚本** | — |
-| **报告链接** | — |
-| **一句话结论** | — |
+| **验证状态** | 已完成 |
+| **实际脚本** | `notebooks/scripts/ipt_gesture_visualization.py` |
+| **报告链接** | `docs/reports/ipt_mti_comparison_report.md` |
+| **一句话结论** | 一阶差分让推 / 拉 / 右划到左的短时亮斑更清楚，但画圈 / Z 的连续亮斑被竖纹切开；慢手势没有被抹掉。 |
+
+实际产出路径：
+- 脚本：`notebooks/scripts/ipt_gesture_visualization.py`
+- 数值结果：`outputs/reports/ipt_gesture_visualization_summary.json`（复用，无新 QC 字段）
+- 图表：`outputs/figures/ipt_gesture_gallery_range_time_mti_compare.png`
+- 报告：`docs/reports/ipt_mti_comparison_report.md`
+
+结论摘要：最低标准达到。理想标准只部分成立。失败标准未触发。
+
+遗留问题：右列并非全面优于左列，特征路径是否改走 MTI 需另立 plan，并分开评估快 / 慢手势。
 
 ### 保留问题
 
 | ID | 问题 | 备注 |
 |----|------|------|
-| Q1 | 一阶差分若让慢手势亮斑消失，说明低速率下手部微多普勒与呼吸同频，需改用量化特征而非肉眼 | 执行后判断 |
-| Q2 | 是否需要第三列 0.1 Hz 高通（进一步压呼吸） | 先看两列对比再定，非本轮 |
-| Q3 | 若右列更清晰，下一轮是否把 `spec_peak_hz` / band ratio 特征从 raw 静态 bin 位移谱换到 MTI 路径 | 依赖本 plan 结论，另立 plan |
+| Q1 | 一阶差分若让慢手势亮斑消失，说明低速率下手部微多普勒与呼吸同频，需改用量化特征而非肉眼 | 本次慢手势能量仍在，「消失」未触发；连续亮斑被竖纹切开 |
+| Q2 | 是否需要第三列 0.1 Hz 高通（进一步压呼吸） | 一阶差分已把慢手势画成竖纹，本轮不建议再加硬高通 |
+| Q3 | 若右列更清晰，下一轮是否把 `spec_peak_hz` / band ratio 特征从 raw 静态 bin 位移谱换到 MTI 路径 | 右列并非全面更清晰；若换特征需分快 / 慢手势，另立 plan |
 
 ---
 
