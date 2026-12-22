@@ -225,7 +225,25 @@ IPT 有往返相位和多径混合，以上模型只指导摆位。依据 [Bluet
 
 ## 验证状态
 
-待实现
+状态：部分完成
+
+实际产出路径：
+- 脚本：`notebooks/scripts/chFusion_ipt_low_rate_gestures.py`
+- 模块：`src/ble_analysis/ipt_low_rate_gestures.py`、`src/ble_analysis/ipt_batch.py`
+- 配置：`config/scenarios/ipt_amp_phase_20261223.json`
+- 数值结果：`outputs/reports/ipt_low_rate_gestures_results.json`、`outputs/reports/ipt_low_rate_gestures_features.csv`、`outputs/reports/ipt_20261223_events.csv`
+- 图表：`outputs/figures/ipt_low_rate_gestures_*.png`
+- 报告：`docs/reports/ipt_low_rate_gestures_report.md`
+
+结论摘要：
+- 本批原生帧率约 33.3 Hz，已完成采样审计、H/M/Z_file/D 特征、旋向、相位对照、粗时频和 20 Hz 模拟。
+- 推/拉在本批有符号旋向与 STFT 符号平衡上呈相对异号；左右横划信号更弱，方向可辨性未证实。
+- 分类 accuracy、macro-F1、跨日混淆矩阵、原 B0/B1/T0、SVM 与 DTW 因无有效划分而阻塞，未生成假预测。
+
+遗留问题：
+- 需要不同日期、每文件含任务内全部类别的混合记录，才能做留日分类。
+- 等时长节律、逐次静止参考、独立方向标定仍缺。
+- 20 Hz 结果仅为对约 33 Hz 记录的模拟，不是实测 20 Hz。
 
 ## 给执行 Agent 的首条指令
 

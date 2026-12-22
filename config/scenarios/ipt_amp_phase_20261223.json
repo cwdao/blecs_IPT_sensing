@@ -1,0 +1,82 @@
+{
+  "batch": "ipt_20261223",
+  "data_dir": "D:/Work/atomic/blecs_data",
+  "frame_type": "ipt_combined_iq",
+  "person": "[待确认]",
+  "date": "2026-12-23",
+  "layout": "[待确认]",
+  "files": [
+    {
+      "file": "IPT_frames_all_20261223_001227.jsonl",
+      "stage": 1,
+      "task": "简单时间结构",
+      "gesture": "单次伸出收回",
+      "static_roles": [
+        "未抬手",
+        "已抬手"
+      ],
+      "expected_trials": 5
+    },
+    {
+      "file": "IPT_frames_all_20261223_001819.jsonl",
+      "stage": 1,
+      "task": "简单时间结构",
+      "gesture": "伸出停顿收回",
+      "static_roles": [
+        "已抬手"
+      ],
+      "expected_trials": 5
+    },
+    {
+      "file": "IPT_frames_all_20261223_002325.jsonl",
+      "stage": 1,
+      "task": "简单时间结构",
+      "gesture": "连续两次推拉",
+      "static_roles": [
+        "未抬手",
+        "已抬手"
+      ],
+      "expected_trials": 5
+    },
+    {
+      "file": "IPT_frames_all_20261223_002830.jsonl",
+      "stage": 2,
+      "task": "方向可辨性",
+      "gesture": "推",
+      "static_roles": [
+        "已抬手"
+      ],
+      "expected_trials": 5
+    },
+    {
+      "file": "IPT_frames_all_20261223_003352.jsonl",
+      "stage": 2,
+      "task": "方向可辨性",
+      "gesture": "拉",
+      "static_roles": [
+        "拉的起始推位"
+      ],
+      "expected_trials": 5
+    },
+    {
+      "file": "IPT_frames_all_20261223_003651.jsonl",
+      "stage": 2,
+      "task": "方向可辨性",
+      "gesture": "左到右",
+      "static_roles": [
+        "已抬手"
+      ],
+      "expected_trials": 5
+    },
+    {
+      "file": "IPT_frames_all_20261223_003951.jsonl",
+      "stage": 2,
+      "task": "方向可辨性",
+      "gesture": "右到左",
+      "static_roles": [
+        "已抬手"
+      ],
+      "expected_trials": 5
+    }
+  ]
+}

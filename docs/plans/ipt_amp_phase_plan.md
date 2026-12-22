@@ -164,9 +164,25 @@ $$
 
 ## 验证状态
 
-待实现
+状态：部分完成
 
-由 Cursor Composer 在执行后回填两阶段实际数据、产出路径、检查是否通过、未证实项和遗留问题。仅回填本计划。
+实际产出路径：
+- 脚本：`notebooks/scripts/chFusion_ipt_amp_phase.py`
+- 模块：`src/ble_analysis/ipt_amp_phase.py`、`src/ble_analysis/ipt_batch.py`
+- 配置：`config/scenarios/ipt_amp_phase_20261223.json`
+- 数值结果：`outputs/reports/ipt_amp_phase_results.json`、`outputs/reports/ipt_amp_phase_trials.csv`、`outputs/reports/ipt_amp_phase_pairs.npz`、`outputs/reports/ipt_20261223_events.csv`
+- 图表：`outputs/figures/ipt_amp_phase_*.png`
+- 报告：`docs/reports/ipt_amp_phase_report.md`
+
+结论摘要：
+- 本批 7 类、35 次动作已按共享索引完成幅相分解。单元检查与恒等式通过，原始幅值差分与 H 原点径向项一致，固定平移后总量不变。
+- 简单时间结构在单日可见与动作类型相符的能量起伏；推/拉中位有符号旋向相对异号；左右横划能量更弱且有符号旋向接近抵消。
+- 上述方向与贡献观察均为单日结果。无独立方向标定，不报告物理符号命中率。
+
+遗留问题：
+- 逐次原点 Z、独立静止评价和噪声门槛因缺少确认静止窗而阻塞。
+- 跨日 50% 同侧贡献判定、跨会话复现仍未证实。
+- 停顿与第二次往返缺少独立子阶段标记。
 
 ## 给执行 Agent 的首条指令
 

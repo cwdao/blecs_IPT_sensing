@@ -158,7 +158,21 @@ Cursor 在项目根目录据下列配置草案创建唯一批次入口 `config/s
 
 ## 验证状态
 
-待实现
+状态：部分完成
+
+实际产出路径：
+- 共享配置：`config/scenarios/ipt_amp_phase_20261223.json`
+- 共享事件清单：`outputs/reports/ipt_20261223_events.csv`
+- 幅相报告：`docs/reports/ipt_amp_phase_report.md`
+- 低采样率报告：`docs/reports/ipt_low_rate_gestures_report.md`
+
+结论摘要：
+- 事件核验通过：7 类、35 次、18 个静态标记、9 段静态环境。
+- 两份算法计划均已按本批可支持范围执行，分类与跨日验收阻塞。
+
+遗留问题：
+- 设备坐标、I/Q 符号、逐次静止和独立方向标定仍待确认。
+- 需补不同日期的独立混合记录。
 
 ## 给执行 Agent 的首条指令
 
