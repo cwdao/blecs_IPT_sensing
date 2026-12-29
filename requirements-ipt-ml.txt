@@ -1,0 +1,10 @@
+# Windows / Python 3.11. See docs/plans/ipt_trajectory_plane_plan.md, section 6.
+# This project venv inherits the CUDA-enabled PyTorch build from ml_pt2.
+# Verify torch.cuda.is_available() separately. A version pin cannot select a GPU build.
+numpy==1.24.3
+scipy==1.13.1
+matplotlib==3.10.1
+torch==2.3.0
+scikit-learn==1.7.2
+fsspec==2025.9.0
+mkl==2021.4.0 ; sys_platform == "win32"

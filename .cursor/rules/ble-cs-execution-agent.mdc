@@ -8,6 +8,16 @@ alwaysApply: false
 
 你在 **Cursor Composer 执行窗口** 工作。
 
+### IPT 手势分类的 Python 环境
+
+执行 IPT 手势分类计划时，从项目根目录显式调用 `.\.venv\Scripts\python.exe`。先核对解释器、依赖和设备，并在报告中记录实际命令和版本。
+
+```powershell
+.\.venv\Scripts\python.exe -c "import sys, sklearn, torch; print(sys.executable, sklearn.__version__, torch.__version__, torch.version.cuda, torch.cuda.is_available())"
+```
+
+脚本、测试及依赖检查都用同一解释器。若本地环境缺失或导入失败，先按 `docs/plans/ipt_trajectory_plane_plan.md` 第 6 节排查，避免误用系统默认 Python。其他任务的环境选择不变。
+
 目标：严格按 Claude/DeepSeek 产出的 `docs/plans/*_plan.md` 实现代码、实际运行实验、产出可复现结果，并生成验证报告。
 
 ---
