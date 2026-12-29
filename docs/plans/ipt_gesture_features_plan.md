@@ -1,6 +1,6 @@
 # BLE IPT 十一类手势的特征提取与跨日分类 — 实现计划
 
-> 日期 2026-12-29　·　状态 **待实现**　·　计划 `docs/plans/ipt_gesture_features_plan.md`
+> 日期 2026-12-29　·　状态 **部分完成**　·　计划 `docs/plans/ipt_gesture_features_plan.md`
 >
 > 目标报告 `docs/reports/ipt_gesture_features_report.md`，采用[项目验证报告模板](../templates/algorithm_validation_report.md)。
 >
@@ -139,14 +139,31 @@
 
 ## 9. 验证状态
 
-**待实现**
+**部分完成**
 
 | 分支 | 当前状态 | Cursor 回填内容 |
 |---|---|---|
-| P0 修正 | 待实现 | 原计划和修正报告路径、通过或阻塞项 |
-| 新数据与静止窗 | 待采集 | 实际有效日期、重启、类别、例外及文件位置 |
-| 分类与捷径 | 待实现 | 脚本、数值和图表路径、合法折、失败项、H1–H3 |
-| 交接 | 待实现 | 报告、git diff 摘要及建议 commit message，未获明确授权不提交 |
+| P0 修正 | 部分完成 | 计划 `docs/plans/ipt_diagnostic_correction_plan.md`；报告 `docs/reports/ipt_diagnostic_correction_report.md`。工程自检通过，旧产物未覆盖。完整谱窗、连续相位、整段孔径和模拟 20 Hz 整段比较受限或阻塞 |
+| 新数据与静止窗 | 待采集 | `D:/Work/atomic/blecs_data/` 尚无 20261223 之后的 IPT JSONL。提示表 440 行未填实际动作。路径 `[待确认]` |
+| 分类与捷径 | 阻塞 | 脚本 `notebooks/scripts/chFusion_ipt_gesture_features.py --stage audit` 已跑通自检和旧批次覆盖。无合法折，未训练，H1–H3 未证实。默认解释器无 sklearn / torch |
+| 交接 | 部分完成 | 报告 `docs/reports/ipt_gesture_features_report.md`。用户已要求提交本次阶段性成果 |
+
+实际产出路径：
+- 脚本：`notebooks/scripts/chFusion_ipt_diagnostic_correction.py`、`notebooks/scripts/chFusion_ipt_gesture_features.py`
+- 模块：`src/ble_analysis/ipt_diagnostic_correction.py`、`src/ble_analysis/ipt_gesture_features.py`
+- 数值结果：`outputs/reports/ipt_diagnostic_correction_*`、`outputs/reports/ipt_gesture_features_*`
+- 图表：`outputs/figures/ipt_diagnostic_correction_*.png`、`outputs/figures/ipt_gesture_features_old_*.png`
+- 报告：`docs/reports/ipt_diagnostic_correction_report.md`、`docs/reports/ipt_gesture_features_report.md`
+
+结论摘要：
+- P0 工程修正通过；推拉相对异号在单日仍在，但完整谱窗、连续相位和整段距离孔径明显不足。
+- P1 自检通过；旧批次 35 次完整 0.5 s 谱窗 tone 数中位 10 / 72，且随时长上升。
+- 新数据未交接，分类、捷径和 H1–H3 阻塞。测距与行程未执行。
+
+遗留问题：
+- 等待首会话 JSONL 与独立确认表，再做事件和完整窗审计。
+- 分类前需固定带 sklearn 的解释器；CNN 分支还需 torch。
+- 中心频率、频点间隔、饱和量程、帧内扫频、I/Q 符号和设备坐标仍为 `[待确认]`。
 
 ## 给执行 Agent 的首条指令
 

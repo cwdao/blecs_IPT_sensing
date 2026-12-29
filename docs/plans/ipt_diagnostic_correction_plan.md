@@ -4,7 +4,7 @@
 > **目标报告**　`docs/reports/ipt_diagnostic_correction_report.md`，采用[验证报告模板](../templates/algorithm_validation_report.md)
 > **计划路径**　`docs/plans/ipt_diagnostic_correction_plan.md`
 > **日期**　2026-12-23
-> **验证状态**　待实现
+> **验证状态**　部分完成
 
 ## 1. 动机与背景
 
@@ -177,7 +177,26 @@ python notebooks/scripts/chFusion_ipt_diagnostic_correction.py --config config/s
 
 ## 验证状态
 
-待实现
+状态：部分完成
+
+实际产出路径：
+- 脚本：`notebooks/scripts/chFusion_ipt_diagnostic_correction.py`
+- 模块：`src/ble_analysis/ipt_diagnostic_correction.py`
+- 数值结果：`outputs/reports/ipt_diagnostic_correction_results.json` 及同前缀 CSV / NPZ
+- 图表：`outputs/figures/ipt_diagnostic_correction_*.png`
+- 报告：`docs/reports/ipt_diagnostic_correction_report.md`
+
+结论摘要：
+- 工程修正通过：自检、恒等式、帧对上界成立，旧产物哈希未变。
+- 推/拉 H 原点有符号旋向中位仍为 0.0283 / -0.0529，仅单日相对符号。
+- 完整 0.5 s 谱窗仅出现在约 7–22 / 72 个 tone 上；35 次整段固定孔径均为 0。
+- 最长合格相位段只占核心时长约 3%–7%，不能再用 tone 覆盖率 1.00 表示全程连续。
+- 模拟 20 Hz 在 H 路径 126697 个连续段中仅 323 段合格，不能代表整段动作。
+
+遗留问题：
+- 逐次 Z、独立静止评价、物理方向标定、分类折仍缺。
+- 饱和量程、帧内扫频时间、I/Q 物理符号和设备坐标仍为 [待确认]。
+- 旧幅相 / 低采样率脚本仍保留旧定义，复现历史结果时不要用它们覆盖修正版。
 
 执行后按分支填写状态、实际路径、通过与失败项、旧结论变化和遗留问题。区分工程修正是否通过与现有数据能否支持研究假设。
 
