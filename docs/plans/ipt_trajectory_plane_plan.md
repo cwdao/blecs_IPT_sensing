@@ -169,7 +169,29 @@ Cursor 新建 `config/scenarios/ipt_trajectory_plane_20261229.json`。根目录�
 
 ## 9. 验证状态
 
-待实现。由 Cursor Composer 回填实际命令、结果、图表、报告、可运行分支和遗留问题。保留原始记录、真值、旧产物、方法注册表及十一类验收标准。不得自行提交 Git。
+状态：已完成
+
+实际产出路径：
+- 脚本：`notebooks/scripts/chFusion_ipt_trajectory_plane.py`
+- 模块：`src/ble_analysis/ipt_trajectory_plane.py`
+- 场景：`config/scenarios/ipt_trajectory_plane_20261229.json`
+- 数值结果：`outputs/reports/ipt_trajectory_plane_results.json` 及同前缀的 events、coverage、splits、predictions、paired、features
+- 图表：`outputs/figures/ipt_trajectory_plane_*.png`
+- 报告：`docs/reports/ipt_trajectory_plane_report.md`
+
+结论摘要：
+
+- 41 对标记与采集表一致。`233010` 第 6 对只留审计，不参与拟合或计分。
+- 进度 I/Q 线性 SVM 的主划分两边都是 8/8。十折差值中位数为 0，9 折为 0，不记成水平组稳定更高。
+- 水平正反 Z 的标记时长无交集，仅时长二分类十折均值 0.867。
+- 跨平面进度 I/Q 的 macro-F1 为 0.048 和 0.200。双边多普勒已送入 SVM 和 2D CNN，平面内十折均值约 0.13–0.24。
+- 未改十一类验收、方法注册表、原始记录或旧产物。未提交 Git。
+
+遗留问题：
+
+- 同文件高分与文件条件未分开。水平正反 Z 与时长混杂。
+- 帧内顺序、观察视角、反向 Z 路径和重启独立性仍按原名保留。
+- 多普勒有效窗中位数只有 3.5，3 次试次没有有效窗。
 
 ## 给执行 Agent 的首条指令
 

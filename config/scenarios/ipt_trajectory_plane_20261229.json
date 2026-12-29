@@ -1,0 +1,87 @@
+{
+  "batch": "ipt_trajectory_plane_20261229",
+  "data_dir": "D:/Work/atomic/blecs_data",
+  "frame_type": "ipt_combined_iq",
+  "date": "2026-12-29",
+  "label_source": "collector_file_map",
+  "person": "[待确认]",
+  "layout": "[待确认]",
+  "notes": "File-level labels come from the collector map. Manual action_start/action_end marks are not independent motion boundaries. Intra-frame tone order remains unconfirmed; frame time is used as the tone-time approximation.",
+  "action_order": [
+    "顺时针画圈",
+    "逆时针画圈",
+    "正向画 Z",
+    "反向画 Z"
+  ],
+  "model_repeats": [1, 2, 3, 4, 5],
+  "main_train_repeats": [1, 3, 5],
+  "main_val_repeats": [2, 4],
+  "files": [
+    {
+      "file": "IPT_frames_all_20261229_232852.jsonl",
+      "file_id": "232852",
+      "gesture": "顺时针画圈",
+      "plane": "水平",
+      "expected_pairs": 5,
+      "model_pairs": 5
+    },
+    {
+      "file": "IPT_frames_all_20261229_232603.jsonl",
+      "file_id": "232603",
+      "gesture": "顺时针画圈",
+      "plane": "垂直",
+      "expected_pairs": 5,
+      "model_pairs": 5
+    },
+    {
+      "file": "IPT_frames_all_20261229_233216.jsonl",
+      "file_id": "233216",
+      "gesture": "逆时针画圈",
+      "plane": "水平",
+      "expected_pairs": 5,
+      "model_pairs": 5
+    },
+    {
+      "file": "IPT_frames_all_20261229_233010.jsonl",
+      "file_id": "233010",
+      "gesture": "逆时针画圈",
+      "plane": "垂直",
+      "expected_pairs": 6,
+      "model_pairs": 5,
+      "excluded_pairs": [6],
+      "exclude_reason": "user_exclude_sixth_repeat_keep_audit_only"
+    },
+    {
+      "file": "IPT_frames_all_20261229_233817.jsonl",
+      "file_id": "233817",
+      "gesture": "正向画 Z",
+      "plane": "水平",
+      "expected_pairs": 5,
+      "model_pairs": 5
+    },
+    {
+      "file": "IPT_frames_all_20261229_233321.jsonl",
+      "file_id": "233321",
+      "gesture": "正向画 Z",
+      "plane": "垂直",
+      "expected_pairs": 5,
+      "model_pairs": 5
+    },
+    {
+      "file": "IPT_frames_all_20261229_233929.jsonl",
+      "file_id": "233929",
+      "gesture": "反向画 Z",
+      "plane": "水平",
+      "expected_pairs": 5,
+      "model_pairs": 5
+    },
+    {
+      "file": "IPT_frames_all_20261229_233515.jsonl",
+      "file_id": "233515",
+      "gesture": "反向画 Z",
+      "plane": "垂直",
+      "expected_pairs": 5,
+      "model_pairs": 5
+    }
+  ]
+}
