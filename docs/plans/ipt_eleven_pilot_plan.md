@@ -116,7 +116,33 @@ $experimentPython = "$env:USERPROFILE\.conda\envs\blecs_ipt_next\python.exe"
 
 ## 9. 验证状态
 
-待实现。由 Cursor Composer 回填实际路径、命令、完成与缺失项、结论边界。
+状态：已完成
+
+执行口径变更：用户于 2026-12-30 确认不补采集属性，并说明反向 Z 做不到原路回描；分类口径由计划原文的 11 类改为 15 类，水平与垂直轨迹各自成类。原平衡十一类表不再作为本轮主口径，因为 15 类各有 5 次，主表已经类别平衡。
+
+实际产出路径：
+- 脚本：`notebooks/scripts/chFusion_ipt_eleven_pilot.py`
+- 模块：`src/ble_analysis/ipt_eleven_pilot.py`
+- 场景：`config/scenarios/ipt_eleven_pilot.json`
+- 数值结果：`outputs/reports/ipt_eleven_pilot_results.json`，以及同前缀的 events、coverage、splits、predictions、paired、features、doppler_windows、common_retrain
+- 图表：`outputs/figures/ipt_eleven_pilot_*.png`
+- 上一轮拒判修正：`outputs/reports/ipt_trajectory_plane_reject_correction.json`。未覆盖旧四类产物，补算使用 `.venv`
+- 报告：`docs/reports/ipt_eleven_pilot_report.md`
+
+结论摘要：
+
+- 15 份文件、76 对标记与旧事件表一致。建模 75 次，主划分 45/30。
+- 进度 I/Q 线性 SVM 主划分 macro-F1 为 0.858（26/30），十划分均值 0.906。进度幅值线性 SVM 主划分 1.000，十划分均值 0.952。
+- 双边谱线性 SVM 主划分 0.123。共同有效子集和共同训练重训后仍然远低于进度 I/Q。
+- 追加时长的十划分增量全为 0。80 格真实秒轴相对 80 格进度，十划分均值差 −0.040。
+- 上一轮二分类谱的 40 行无共同维预测已改为拒判。四分类谱主结果不变。
+
+遗留问题：
+
+- 两日类别完全分离，同文件重复不能当作换文件泛化。
+- 三种节律、推拉和水平正反 Z 的标记时长无交集。
+- 未去均值 H 的十划分均值高于去均值进度 I/Q。
+- 正式混合采集与跨日留出仍未执行。
 
 ## 给执行 Agent 的首条指令
 
