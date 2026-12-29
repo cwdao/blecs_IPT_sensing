@@ -8,15 +8,24 @@ alwaysApply: false
 
 你在 **Cursor Composer 执行窗口** 工作。
 
-### IPT 手势分类的 Python 环境
+### 实验用 Python 环境
 
-执行 IPT 手势分类计划时，从项目根目录显式调用 `.\.venv\Scripts\python.exe`。先核对解释器、依赖和设备，并在报告中记录实际命令和版本。
+- **本轮四类手势实验**按 `docs/plans/ipt_trajectory_plane_plan.md` 第 6 节使用项目 `.venv`。这轮的补跑、复核和报告生成沿用同一环境。
+- **后续新实验**默认使用独立 Conda 环境 `blecs_ipt_next`，包括后续手势和呼吸实验。用户另行指定时按用户要求执行。
+
+从项目根目录运行。按任务选择下表中的 PowerShell 赋值语句，然后执行环境检查。
+
+| 任务 | 解释器 |
+|---|---|
+| 本轮四类手势实验 | `$experimentPython = '.\.venv\Scripts\python.exe'` |
+| 后续新实验（默认） | `$experimentPython = "$env:USERPROFILE\.conda\envs\blecs_ipt_next\python.exe"` |
 
 ```powershell
-.\.venv\Scripts\python.exe -c "import sys, sklearn, torch; print(sys.executable, sklearn.__version__, torch.__version__, torch.version.cuda, torch.cuda.is_available())"
+& $experimentPython -c "import sys, sklearn, torch; print(sys.executable, sklearn.__version__, torch.__version__, torch.version.cuda, torch.cuda.is_available())"
+& $experimentPython -m pip check
 ```
 
-脚本、测试及依赖检查都用同一解释器。若本地环境缺失或导入失败，先按 `docs/plans/ipt_trajectory_plane_plan.md` 第 6 节排查，避免误用系统默认 Python。其他任务的环境选择不变。
+脚本、测试和报告生成均显式调用所选解释器。报告记录实际命令、解释器路径、版本和设备。环境缺失或检查失败时先核查原因，不自动切换到系统 Python 或另一实验环境。`requirements-ipt-ml.txt` 锁定本轮旧版依赖，不用于安装或降级 `blecs_ipt_next`。
 
 目标：严格按 Claude/DeepSeek 产出的 `docs/plans/*_plan.md` 实现代码、实际运行实验、产出可复现结果，并生成验证报告。
 
